@@ -1,8 +1,8 @@
 file=$1
 
-if (gcc -o "$file" "$file".c); then
+if (gcc -o build/"$file" "$file".c -L lib -lyas); then
     echo "compiled successfully"
-    ./"$file"
+    ./build/"$file"
 else
     echo "compilation failed"
 fi

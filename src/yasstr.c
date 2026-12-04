@@ -22,22 +22,23 @@ char **yasstr_split(char *string, const char delim, int *n) {
     }
     // loop through each substring
     char *start = string;
-    int i = 0;
+    int index = 0;
+    // testing: I have 3 big balls.
     while (*start != '\0') {
         char *end = start;
-        while (*end != delim) end++;
+        while (*end != delim || *end != '\0') end++;
         int subsize = end - start + 1; // for the null terminator
-        *(result + i) = (char *)malloc(sizeof(char) * subsize);
-        if (*(result + i) == NULL) {
+        *(result + index) = (char *)malloc(sizeof(char) * subsize);
+        if (*(result + index) == NULL) {
             perror("Failed to malloc: yasstr");
             return NULL;
         }
-        i++;
+        index++;
         start = end + 1;
     }
     // loop through each substring and fill
-    *start = string;
-    int index = 0;
+    start = string;
+    index = 0;
     int jj = 0;
     for (int j = 0; j < slen; j++) {
         if (string[j] != delim) {
@@ -49,7 +50,7 @@ char **yasstr_split(char *string, const char delim, int *n) {
             index++;
         }
     }
-    *(*(result + index) + jj + 1) = '\0';
+    *(*(result + index) + jj) = '\0';
     return result;
 }
 
