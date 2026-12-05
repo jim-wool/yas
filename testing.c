@@ -2,9 +2,9 @@
 #include <stdio.h>
 
 int main() {
-    const char *mystr = "HOLY SCHMOLY 20 DOLLARS 71 CENTS?";
+    char *mystr = "a,,,b";
     int n;
-    char ** result = yasstr_split(mystr, ' ', &n);
+    char ** result = yasstr_split(mystr, ',', &n);
     printf("found %d elements\n", n);
     for (int i = 0; i < n; i++) {
         printf("%s\n", result[i]);

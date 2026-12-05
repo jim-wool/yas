@@ -7,12 +7,11 @@ char **yasstr_split(char *string, const char delim, int *n) {
     if (string == NULL) return NULL;
     int slen = strlen(string);
     if (slen < 2) return NULL;
-    // allocate the array
-    // find the number of elements
     int items = 0;
     for (int i = 0; i < slen; i++) {
         if (string[i] == delim) items++;
     }
+    if (items == 0) return NULL;
     items++;
     *n = items;
     char **result = (char **)malloc(sizeof(char *) * items);
@@ -20,24 +19,27 @@ char **yasstr_split(char *string, const char delim, int *n) {
         perror("Failed to malloc: yasstr");
         return NULL;
     }
-    // loop through each substring
-    char *start = string;
     int index = 0;
-    // testing: I have 3 big balls.
-    while (*start != '\0') {
-        char *end = start;
-        while (*end != delim || *end != '\0') end++;
-        int subsize = end - start + 1; // for the null terminator
-        *(result + index) = (char *)malloc(sizeof(char) * subsize);
+    int size = 0;
+    for (int i = 0; i < slen; i++) {
+        if (string[i] == delim || i == slen - 1) {
+            *(result + index) = (char *)malloc(sizeof(char) * (size + 1));
+            if (*(result + index) == NULL) {
+                perror("Failed to malloc: yasstr");
+                return NULL;
+            }
+            size = 0;
+            index++;
+        }
+        else size++;
+    }
+    if (string[slen - 1] == delim) {
+        *(result + index) = (char *)malloc(sizeof(char) * (size + 1));
         if (*(result + index) == NULL) {
             perror("Failed to malloc: yasstr");
             return NULL;
         }
-        index++;
-        start = end + 1;
     }
-    // loop through each substring and fill
-    start = string;
     index = 0;
     int jj = 0;
     for (int j = 0; j < slen; j++) {
