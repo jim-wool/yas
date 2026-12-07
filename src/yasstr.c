@@ -11,7 +11,6 @@ char **yasstr_split(char *string, const char delim, int *n) {
     for (int i = 0; i < slen; i++) {
         if (string[i] == delim) items++;
     }
-    if (items == 0) return NULL;
     items++;
     *n = items;
     char **result = (char **)malloc(sizeof(char *) * items);
@@ -24,6 +23,14 @@ char **yasstr_split(char *string, const char delim, int *n) {
     for (int i = 0; i < slen; i++) {
         if (string[i] == delim || i == slen - 1) {
             *(result + index) = (char *)malloc(sizeof(char) * (size + 1));
+            if (*(result + index) == NULL) {
+                perror("Failed to malloc: yasstr");
+                return NULL;
+            }
+            size = 0;
+            index++;
+        } else if (i == slen - 1) {
+            *(result + index) = (char *)malloc(sizeof(char) * (size + 2));
             if (*(result + index) == NULL) {
                 perror("Failed to malloc: yasstr");
                 return NULL;
@@ -57,6 +64,7 @@ char **yasstr_split(char *string, const char delim, int *n) {
 }
 
 void yasstr_split_cleanup(char **splitted, int n) {
+    if (splitted == NULL) return;
     for (int i = 0; i < n; i++) {
         free(*(splitted + i));
     }
